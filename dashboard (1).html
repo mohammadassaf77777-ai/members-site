@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>حساب العضو المالي - الجمعية الشعبية التعاونية للسكن والاصطياف بحلب</title>
+<meta name="description" content="تسجيل دخول أعضاء الجمعية الشعبية التعاونية للسكن والاصطياف بحلب والاطلاع على البيانات المادية وتفاصيل التخصيص.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1f2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="./index.html" class="nav-brand">
+    <img src="./icon-192.png" alt="شعار الجمعية" class="nav-logo" width="34" height="34">
+    <span>الجمعية الشعبية</span>
+  </a>
+  <nav class="nav-links" aria-label="التنقل الرئيسي">
+    <a href="./index.html" class="nav-link">الرئيسية</a>
+    <a href="./faq.html" class="nav-link">دليل الخدمات</a>
+    <button type="button" class="menu-toggle-btn" id="menuToggle" aria-expanded="false" aria-controls="sidebarMenu" onclick="toggleSidebar(true)" hidden>
+      <i class="fas fa-bars" aria-hidden="true"></i>
+      <span>الأقسام</span>
+    </button>
+  </nav>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar(false)"></div>
+
+<aside class="sidebar" id="sidebarMenu" aria-label="أقسام حساب العضو" aria-hidden="true">
+  <div class="sidebar-header">
+    <h2>📋 أقسام الحساب</h2>
+    <button type="button" class="close-sidebar-btn" aria-label="إغلاق القائمة" onclick="toggleSidebar(false)">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+  </div>
+  <div class="sidebar-menu">
+    <button type="button" class="sidebar-btn active" id="btnFinancial" onclick="switchSection('financialTab', this)">
+      <i class="fas fa-wallet" aria-hidden="true"></i>
+      <span>البيانات المادية</span>
+    </button>
+    <button type="button" class="sidebar-btn" id="btnStatement" onclick="switchSection('statementTab', this)">
+      <i class="fas fa-file-invoice" aria-hidden="true"></i>
+      <span>كشف الحساب</span>
+    </button>
+    <button type="button" class="sidebar-btn" id="btnEmail" onclick="switchSection('emailTab', this)">
+      <i class="fas fa-envelope" aria-hidden="true"></i>
+      <span>توثيق البريد الإلكتروني</span>
+    </button>
+    <button type="button" class="sidebar-btn" id="btnApartment" onclick="switchSection('apartmentTab', this)">
+      <i class="fas fa-building" aria-hidden="true"></i>
+      <span>بيان التخصيص</span>
+    </button>
+    <button type="button" class="sidebar-btn logout-btn-sidebar" id="sidebarLogoutBtn" onclick="logout()">
+      <i class="fas fa-sign-out-alt" aria-hidden="true"></i>
+      <span>تسجيل الخروج</span>
+    </button>
+  </div>
+</aside>
+
+<main class="page-main">
+  <div class="card" id="loginBox" style="margin-top:34px;">
+    <div id="loginFormSection">
+      <h1 class="card-title">🔐 تسجيل دخول الأعضاء</h1>
+      <p class="card-subtitle">أدخل رقم العضوية وكلمة السر للاطلاع على البيانات المادية</p>
+
+      <form id="loginForm" onsubmit="event.preventDefault(); login();" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="id">رقم العضوية</label>
+          <input class="form-input" id="id" name="username" placeholder="مثال: 105" inputmode="numeric" autocomplete="username">
+        </div>
+
+        <div class="field-group">
+          <label class="field-label" for="pass">كلمة السر</label>
+          <div class="password-wrapper">
+            <input class="form-input" id="pass" name="password" type="password" placeholder="أدخل كلمة السر" autocomplete="current-password">
+            <button type="button" class="toggle-pass-btn" aria-label="إظهار كلمة السر" onclick="togglePasswordVisibility('pass', this)">
+              <i class="fas fa-eye" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <label class="remember-container" for="rememberMe">
+          <input type="checkbox" id="rememberMe">
+          <span>تذكر رقم العضوية على هذا الجهاز</span>
+        </label>
+
+        <button type="submit" class="btn-primary" id="loginBtn">دخول</button>
+      </form>
+
+      <button type="button" class="btn-link" onclick="showForgotSection(true)">هل نسيت كلمة السر؟</button>
+      <p id="loginSuccess" class="status-msg success" aria-live="polite" hidden></p>
+      <p id="error" class="status-msg error" role="alert"></p>
+    </div>
+
+    <div id="forgotFormSection" hidden>
+      <h1 class="card-title">🔑 استعادة كلمة السر</h1>
+      <p class="card-subtitle">أدخل رقم عضويتك لإرسال كود التحقق إلى بريدك الإلكتروني المربوط</p>
+
+      <form id="forgotForm" onsubmit="event.preventDefault(); handleForgotFlow();" novalidate>
+        <div class="field-group">
+          <label class="field-label" for="forgotId">رقم العضوية</label>
+          <input class="form-input" id="forgotId" placeholder="أدخل رقم العضوية" inputmode="numeric" autocomplete="username">
+        </div>
+
+        <div id="forgotOtpZone" hidden>
+          <p class="masked-email-msg" id="forgotMaskedMsg"></p>
+          <div class="field-group">
+            <label class="field-label" for="forgotOtp">كود التحقق (6 أرقام)</label>
+            <input class="form-input" id="forgotOtp" placeholder="أدخل كود التحقق" inputmode="numeric" autocomplete="one-time-code">
+          </div>
+          <div class="timer-text" id="forgotTimer" aria-live="polite"></div>
+        </div>
+
+        <div id="forgotNewPassZone" hidden>
+          <div class="field-group">
+            <label class="field-label" for="forgotNewPass">كلمة السر الجديدة</label>
+            <div class="password-wrapper">
+              <input class="form-input" id="forgotNewPass" type="password" placeholder="4 خانات على الأقل" autocomplete="new-password">
+              <button type="button" class="toggle-pass-btn" aria-label="إظهار كلمة السر" onclick="togglePasswordVisibility('forgotNewPass', this)">
+                <i class="fas fa-eye" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary" id="forgotMainBtn">إرسال كود التحقق</button>
+      </form>
+
+      <button type="button" class="btn-link btn-link-muted" onclick="showForgotSection(false)">رجوع لتسجيل الدخول</button>
+      <p id="forgotError" class="status-msg error" role="alert"></p>
+    </div>
+  </div>
+
+  <div id="memberDashboard" class="dashboard-wrap" hidden>
+    <div id="financialTab" class="tab-content active">
+      <div class="card">
+        <div class="alert" id="memberWelcome">👋 أهلاً بك</div>
+        <div class="user-stat"><span class="stat-label">🆔 رقم العضوية</span><span class="stat-value" id="memberId">-</span></div>
+        <div class="user-stat"><span class="stat-label">🔒 حالة الحساب</span><span class="stat-value" id="memberStatus">-</span></div>
+        <div class="user-stat"><span class="stat-label">✉️ البريد الإلكتروني</span><span class="stat-value email-value" id="memberEmail">-</span></div>
+        <hr class="divider">
+        <h2 class="section-heading">📊 البيان المالي الموثق</h2>
+        <div class="user-stat"><span class="stat-label">💰 المبلغ الإجمالي المطلوب</span><span class="stat-value" id="finTotal" style="color:#f0a500;">-</span></div>
+        <div class="user-stat"><span class="stat-label">✅ المدفوع الفعلي</span><span class="stat-value" id="finPaid" style="color:#4effb0;">-</span></div>
+        <div class="user-stat"><span class="stat-label">⏳ المتبقي بذمتكم</span><span class="stat-value" id="finRemaining" style="color:#ff8f8f;">-</span></div>
+
+        <div class="progress-box" id="paymentProgressBox" hidden>
+          <div class="progress-header">
+            <span>نسبة التسديد المنجزة</span>
+            <span class="progress-percent" id="paymentPercentText">0%</span>
+          </div>
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="paymentProgressTrack">
+            <div class="progress-fill" id="paymentProgressFill"></div>
+          </div>
+        </div>
+
+        <hr class="divider">
+        <button type="button" class="btn-whatsapp" id="whatsappReceiptBtn">
+          <i class="fab fa-whatsapp" aria-hidden="true"></i>
+          <span>إرسال إيصال الدفع عبر الواتساب</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="apartmentTab" class="tab-content">
+      <div class="card">
+        <h2 class="section-heading">🏢 تفاصيل الشقة والموقع</h2>
+        <div class="user-stat"><span class="stat-label">🏗️ رصيد مشروع رقم</span><span class="stat-value" id="aptProject">-</span></div>
+        <div class="user-stat"><span class="stat-label">🪜 الطابق</span><span class="stat-value" id="aptFloor">-</span></div>
+        <div class="user-stat"><span class="stat-label">🧭 اتجاه الشقة</span><span class="stat-value" id="aptDirection">-</span></div>
+        <div class="user-stat"><span class="stat-label">🚪 التخصيص الكامل</span><span class="stat-value rtl-wrap" id="aptRooms">-</span></div>
+      </div>
+    </div>
+
+    <div id="statementTab" class="tab-content">
+      <div class="card">
+        <h2 class="section-heading">🧾 كشف الحساب والإيصالات</h2>
+        <p class="card-subtitle">يعرض هذا القسم الإيصالات المسجلة على رقم عضويتكم فقط.</p>
+        <div id="receiptsContainer" aria-live="polite">
+          <p class="status-msg">لا توجد إيصالات مسجلة حالياً.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="emailTab" class="tab-content">
+      <div class="card">
+        <h2 class="section-heading">✉️ توثيق البريد الإلكتروني</h2>
+        <p class="card-subtitle">اربط بريدك الإلكتروني لتتمكن من استعادة كلمة السر عند نسيانها.</p>
+        <div class="user-stat">
+          <span class="stat-label">حالة البريد</span>
+          <span class="stat-value" id="emailLinkStatus">غير موثّق</span>
+        </div>
+        <div class="field-group" id="emailLinkFields">
+          <label class="field-label" for="emailLinkAddress">البريد الإلكتروني</label>
+          <input class="form-input" id="emailLinkAddress" type="email" placeholder="name@example.com" autocomplete="email">
+          <label class="field-label" for="emailLinkPass" style="margin-top:12px;">كلمة السر الحالية للتأكيد</label>
+          <input class="form-input" id="emailLinkPass" type="password" placeholder="أدخل كلمة السر الحالية" autocomplete="current-password">
+        </div>
+        <div id="emailLinkOtpZone" hidden>
+          <p class="masked-email-msg" id="emailLinkMaskedMsg"></p>
+          <div class="field-group">
+            <label class="field-label" for="emailLinkOtp">رمز التحقق (6 أرقام)</label>
+            <input class="form-input" id="emailLinkOtp" inputmode="numeric" autocomplete="one-time-code" placeholder="أدخل الرمز الذي وصلك">
+          </div>
+          <div class="timer-text" id="emailLinkTimer" aria-live="polite"></div>
+        </div>
+        <button type="button" class="btn-primary" id="emailLinkBtn" onclick="handleEmailLink()">إرسال رمز التحقق</button>
+        <p id="emailLinkMessage" class="status-msg" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">الجمعية الشعبية التعاونية للسكن والاصطياف بحلب ©</footer>
+
+<script src="./pwa.js"></script>
+<script>
+const API_URL = "https://script.google.com/macros/s/AKfycbyPCOzCE9jMx_aSz-sPVP15KPeeTJbDsoKxYe6oZNSKcJKNDQkzXm3nxRiWfDHHQbN63g/exec";
+const WHATSAPP_PHONE = "963980049054";
+const SESSION_KEY = "currentUserSession";
+
+let isLoggedIn = false;
+let globalUserData = null;
+let forgotStep = 1;
+let verifiedResetId = "";
+let emailLinkStep = 1;
+let pendingEmailAddress = "";
+let timerInterval = null;
+
+function normalizeDigits(value) {
+  return String(value || "")
+    .replace(/[٠-٩]/g, function (d) { return String("٠١٢٣٤٥٦٧٨٩".indexOf(d)); })
+    .replace(/[۰-۹]/g, function (d) { return String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)); })
+    .trim();
+}
+
+function parseAmount(raw) {
+  if (typeof raw === "number") return Number.isFinite(raw) ? raw : null;
+  if (raw === null || raw === undefined) return null;
+  var cleaned = normalizeDigits(String(raw))
+    .replace(/[,٬\s]/g, "")
+    .replace(/[^\d.-]/g, "");
+  if (!cleaned || cleaned === "-" || cleaned === ".") return null;
+  var num = Number(cleaned);
+  return Number.isFinite(num) ? num : null;
+}
+
+function formatCurrency(raw) {
+  var num = parseAmount(raw);
+  if (num !== null) return num.toLocaleString("en-US") + " ل.س";
+  var fallback = String(raw || "").trim();
+  return fallback || "0 ل.س";
+}
+
+function postToApi(payload) {
+  var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  var timeoutId = controller ? setTimeout(function () { controller.abort(); }, 20000) : null;
+
+  return fetch(API_URL, {
+    method: "POST",
+    body: JSON.stringify(payload),
+    signal: controller ? controller.signal : undefined
+  }).then(function (res) {
+    if (timeoutId) clearTimeout(timeoutId);
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    return res.json();
+  }).catch(function (err) {
+    if (timeoutId) clearTimeout(timeoutId);
+    throw err;
+  });
+}
+
+window.addEventListener("DOMContentLoaded", function () {
+  // Clean up legacy persistent localStorage session so shared devices stay safe and balances stay fresh
+  try { localStorage.removeItem("currentUser"); } catch (e) {}
+
+  try {
+    var savedSession = sessionStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      showUser(JSON.parse(savedSession));
+      return;
+    }
+  } catch (e) {
+    sessionStorage.removeItem(SESSION_KEY);
+  }
+
+  try {
+    var rememberedId = localStorage.getItem("rememberedMembershipId");
+    if (rememberedId) {
+      document.getElementById("id").value = rememberedId;
+      document.getElementById("rememberMe").checked = true;
+    }
+  } catch (e) {}
+});
+
+document.addEventListener("keydown", function (event) {
+  if (event.key === "Escape") {
+    toggleSidebar(false);
+  }
+});
+
+function togglePasswordVisibility(inputId, btn) {
+  var input = document.getElementById(inputId);
+  if (!input) return;
+  var isHidden = input.type === "password";
+  input.type = isHidden ? "text" : "password";
+  btn.setAttribute("aria-label", isHidden ? "إخفاء كلمة السر" : "إظهار كلمة السر");
+  var icon = btn.querySelector("i");
+  if (icon) {
+    icon.classList.toggle("fa-eye", !isHidden);
+    icon.classList.toggle("fa-eye-slash", isHidden);
+  }
+}
+
+function toggleSidebar(open) {
+  var sidebar = document.getElementById("sidebarMenu");
+  var overlay = document.getElementById("sidebarOverlay");
+  var toggleBtn = document.getElementById("menuToggle");
+  if (!sidebar || !overlay) return;
+
+  if (open) {
+    sidebar.classList.add("open");
+    overlay.classList.add("show");
+    sidebar.setAttribute("aria-hidden", "false");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "true");
+  } else {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("show");
+    sidebar.setAttribute("aria-hidden", "true");
+    if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+  }
+}
+
+function switchSection(tabId, element) {
+  toggleSidebar(false);
+  if (!isLoggedIn) {
+    document.getElementById("error").innerText = "⚠️ يرجى تسجيل الدخول أولاً لتتمكن من تصفح هذا القسم";
+    showForgotSection(false);
+    document.getElementById("id").focus();
+    return;
+  }
+
+  var contents = document.getElementsByClassName("tab-content");
+  for (var i = 0; i < contents.length; i++) {
+    contents[i].classList.remove("active");
+  }
+  var buttons = document.getElementsByClassName("sidebar-btn");
+  for (var j = 0; j < buttons.length; j++) {
+    buttons[j].classList.remove("active");
+  }
+  document.getElementById(tabId).classList.add("active");
+  if (element) element.classList.add("active");
+}
+
+function startTimer(durationInSeconds, displayElement, onTimeout) {
+  clearInterval(timerInterval);
+  var endTime = Date.now() + durationInSeconds * 1000;
+
+  function renderTick() {
+    var remaining = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+    var minutes = Math.floor(remaining / 60);
+    var seconds = remaining % 60;
+    var mm = minutes < 10 ? "0" + minutes : String(minutes);
+    var ss = seconds < 10 ? "0" + seconds : String(seconds);
+    if (displayElement) {
+      displayElement.innerText = "⏳ تنتهي صلاحية الكود خلال: " + mm + ":" + ss;
+    }
+    if (remaining <= 0) {
+      clearInterval(timerInterval);
+      onTimeout();
+    }
+  }
+
+  renderTick();
+  timerInterval = setInterval(renderTick, 1000);
+}
+
+function showForgotSection(show, preserveError) {
+  document.getElementById("error").innerText = "";
+  var loginSuccess = document.getElementById("loginSuccess");
+  if (loginSuccess && show) loginSuccess.hidden = true;
+  if (!preserveError) {
+    document.getElementById("forgotError").innerText = "";
+  }
+  clearInterval(timerInterval);
+
+  if (show) {
+    document.getElementById("loginFormSection").hidden = true;
+    document.getElementById("forgotFormSection").hidden = false;
+    forgotStep = 1;
+    verifiedResetId = "";
+    var forgotIdInput = document.getElementById("forgotId");
+    forgotIdInput.disabled = false;
+    document.getElementById("forgotOtp").value = "";
+    document.getElementById("forgotNewPass").value = "";
+    document.getElementById("forgotTimer").innerText = "";
+    document.getElementById("forgotOtpZone").hidden = true;
+    document.getElementById("forgotNewPassZone").hidden = true;
+    document.getElementById("forgotMainBtn").innerText = "إرسال كود التحقق";
+  } else {
+    document.getElementById("loginFormSection").hidden = false;
+    document.getElementById("forgotFormSection").hidden = true;
+    document.getElementById("forgotId").disabled = false;
+  }
+}
+
+function handleForgotFlow() {
+  var idInput = document.getElementById("forgotId");
+  var id = forgotStep === 1 ? normalizeDigits(idInput.value) : verifiedResetId;
+  idInput.value = id;
+
+  var errorEl = document.getElementById("forgotError");
+  var btn = document.getElementById("forgotMainBtn");
+
+  errorEl.innerText = "";
+  if (!id) {
+    errorEl.innerText = "⚠️ يرجى كتابة رقم العضوية أولاً";
+    idInput.focus();
+    return;
+  }
+
+  if (forgotStep === 1) {
+    btn.disabled = true;
+    btn.innerHTML = 'جاري البحث وإرسال الكود <span class="loading-spinner"></span>';
+    postToApi({ action: "send_otp", id: id, isForgot: true })
+      .then(function (data) {
+        btn.disabled = false;
+        if (data.status === "otp_sent" || data.success === true) {
+          forgotStep = 2;
+          verifiedResetId = id;
+          idInput.disabled = true;
+          document.getElementById("forgotOtpZone").hidden = false;
+          document.getElementById("forgotMaskedMsg").innerText =
+            "📧 تم إرسال الكود إلى بريدك المربوط: " + (data.maskedEmail || "المسجل لدينا");
+          btn.innerText = "تأكيد كود التحقق";
+          document.getElementById("forgotOtp").focus();
+
+          startTimer(300, document.getElementById("forgotTimer"), function () {
+            errorEl.innerText = "❌ انتهت صلاحية الكود. يرجى إعادة المحاولة من جديد.";
+            showForgotSection(true, true);
+          });
+        } else {
+          btn.innerText = "إرسال كود التحقق";
+          if (data.message === "rate_limit_exceeded") {
+            errorEl.innerText = "⏳ يرجى الانتظار " + (data.wait || "بضع") + " ثانية قبل طلب كود جديد.";
+          } else if (data.message === "no_email_linked") {
+            errorEl.innerText = "❌ هذا الحساب لم يتم ربطه ببريد إلكتروني، يرجى مراجعة إدارة الجمعية.";
+          } else {
+            errorEl.innerText = "❌ رقم العضوية غير صحيح أو غير موجود.";
+          }
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.innerText = "إرسال كود التحقق";
+        errorEl.innerText = "⚠️ تعذر الاتصال بالسيرفر، يرجى المحاولة لاحقاً.";
+      });
+  } else if (forgotStep === 2) {
+    var otp = normalizeDigits(document.getElementById("forgotOtp").value);
+    document.getElementById("forgotOtp").value = otp;
+    if (!otp) {
+      errorEl.innerText = "⚠️ أدخل كود التحقق";
+      return;
+    }
+    btn.disabled = true;
+    btn.innerHTML = 'جاري الفحص <span class="loading-spinner"></span>';
+
+    postToApi({ action: "verify_otp", id: id, otp: otp, isForgot: true })
+      .then(function (data) {
+        btn.disabled = false;
+        if (data.status === "verified" || data.success === true) {
+          clearInterval(timerInterval);
+          forgotStep = 3;
+          document.getElementById("forgotOtpZone").hidden = true;
+          document.getElementById("forgotNewPassZone").hidden = false;
+          btn.innerText = "حفظ كلمة السر الجديدة";
+          document.getElementById("forgotNewPass").focus();
+        } else {
+          btn.innerText = "تأكيد كود التحقق";
+          errorEl.innerText = data.message === "expired" ? "❌ انتهت صلاحية الكود" : "❌ كود التحقق غير صحيح";
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.innerText = "تأكيد كود التحقق";
+        errorEl.innerText = "⚠️ خطأ في الاتصال بالسيرفر";
+      });
+  } else if (forgotStep === 3) {
+    var newPass = document.getElementById("forgotNewPass").value.trim();
+    if (!newPass || newPass.length < 4) {
+      errorEl.innerText = "⚠️ يجب ألا تقل كلمة السر عن 4 خانات";
+      return;
+    }
+    btn.disabled = true;
+    btn.innerHTML = 'جاري الحفظ والتعيين <span class="loading-spinner"></span>';
+
+    postToApi({ action: "reset_password", id: id, password: newPass })
+      .then(function (data) {
+        btn.disabled = false;
+        btn.innerText = "حفظ كلمة السر الجديدة";
+        if (data.status === "success" || data.success === true) {
+          showForgotSection(false);
+          document.getElementById("id").value = id;
+          var successEl = document.getElementById("loginSuccess");
+          successEl.innerText = "✅ تم تعيين كلمة السر الجديدة بنجاح! يمكنك تسجيل الدخول الآن.";
+          successEl.hidden = false;
+        } else {
+          errorEl.innerText = "❌ فشل تعيين كلمة السر.";
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.innerText = "حفظ كلمة السر الجديدة";
+        errorEl.innerText = "⚠️ خطأ في الاتصال بالسيرفر";
+      });
+  }
+}
+
+function login() {
+  var idInput = document.getElementById("id");
+  var id = normalizeDigits(idInput.value);
+  idInput.value = id;
+  var pass = document.getElementById("pass").value.trim();
+  var errorEl = document.getElementById("error");
+  var successEl = document.getElementById("loginSuccess");
+  var btn = document.getElementById("loginBtn");
+  var rememberMe = document.getElementById("rememberMe").checked;
+
+  errorEl.innerText = "";
+  if (successEl) successEl.hidden = true;
+  if (!id || !pass) {
+    errorEl.innerText = "⚠️ الرجاء إدخال رقم العضوية وكلمة السر";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerHTML = 'جاري التحقق الآمن <span class="loading-spinner"></span>';
+
+  postToApi({ action: "login", id: id, pass: pass })
+    .then(function (data) {
+      btn.disabled = false;
+      btn.innerText = "دخول";
+      if (data.status === "success" || data.success === true) {
+        try {
+          if (rememberMe) {
+            localStorage.setItem("rememberedMembershipId", id);
+          } else {
+            localStorage.removeItem("rememberedMembershipId");
+          }
+        } catch (e) {}
+
+        var cleanId = String(data.membership_id || id).split(".")[0];
+        var user = {
+          membership_id: cleanId,
+          name: data.name || "",
+          total: data.total || "0",
+          paid: data.paid || "0",
+          remaining: data.remaining || "0",
+          project: data.project || "قيد التحديد",
+          floor: data.floor || "قيد التحديد",
+          direction: data.direction || "قيد التحديد",
+          rooms: data.rooms || "قيد التحديد",
+          email: data.email || "",
+          receipts: Array.isArray(data.receipts) ? data.receipts : []
+        };
+        try {
+          sessionStorage.setItem(SESSION_KEY, JSON.stringify(user));
+        } catch (e) {}
+        showUser(user);
+      } else {
+        if (data.debug === "account_locked") {
+          errorEl.innerText = "❌ الحساب مقفل مؤقتاً بسبب محاولات فاشلة. انتظر " + (data.wait || "بضع") + " دقيقة.";
+        } else if (data.debug === "wrong_password") {
+          errorEl.innerText = "❌ كلمة السر خاطئة! متبقي " + (data.remaining_attempts !== undefined ? data.remaining_attempts : "عدد محدود من") + " محاولات.";
+        } else {
+          errorEl.innerText = "❌ البيانات المدخلة غير صحيحة أو العضوية غير موجودة.";
+        }
+      }
+    })
+    .catch(function () {
+      btn.disabled = false;
+      btn.innerText = "دخول";
+      errorEl.innerText = "⚠️ خطأ في الاتصال بالسيرفر";
+    });
+}
+
+function showUser(user) {
+  isLoggedIn = true;
+  globalUserData = user;
+
+  document.getElementById("loginBox").hidden = true;
+  document.getElementById("memberDashboard").hidden = false;
+  document.getElementById("menuToggle").hidden = false;
+
+  var memberName = String(user.name || "عضو الجمعية").trim();
+  document.getElementById("memberWelcome").textContent = "👋 أهلاً بك: " + memberName;
+  document.getElementById("memberId").textContent = user.membership_id || "-";
+
+  var statusEl = document.getElementById("memberStatus");
+  if (user.email) {
+    statusEl.textContent = "حساب موثق ومحمي";
+    statusEl.style.color = "#4effb0";
+  } else {
+    statusEl.textContent = "غير موثق";
+    statusEl.style.color = "#ff8f8f";
+  }
+
+  document.getElementById("memberEmail").textContent = user.email || "لم يتم الربط";
+  updateEmailLinkUI(user.email || "");
+  renderReceipts(Array.isArray(user.receipts) ? user.receipts : []);
+  document.getElementById("finTotal").textContent = formatCurrency(user.total);
+  document.getElementById("finPaid").textContent = formatCurrency(user.paid);
+  document.getElementById("finRemaining").textContent = formatCurrency(user.remaining);
+
+  var totalNum = parseAmount(user.total);
+  var paidNum = parseAmount(user.paid);
+  var progressBox = document.getElementById("paymentProgressBox");
+  if (totalNum !== null && totalNum > 0 && paidNum !== null && paidNum >= 0) {
+    var percent = Math.min(100, Math.max(0, Math.round((paidNum / totalNum) * 100)));
+    progressBox.hidden = false;
+    document.getElementById("paymentPercentText").textContent = percent + "%";
+    document.getElementById("paymentProgressTrack").setAttribute("aria-valuenow", String(percent));
+    document.getElementById("paymentProgressFill").style.width = percent + "%";
+  } else {
+    progressBox.hidden = true;
+  }
+
+  document.getElementById("aptProject").textContent = user.project || "قيد التحديد";
+  document.getElementById("aptFloor").textContent = user.floor || "قيد التحديد";
+  document.getElementById("aptDirection").textContent = user.direction || "قيد التحديد";
+  document.getElementById("aptRooms").textContent = user.rooms || "قيد التحديد";
+}
+
+
+function updateEmailLinkUI(email) {
+  var status = document.getElementById("emailLinkStatus");
+  var fields = document.getElementById("emailLinkFields");
+  var otpZone = document.getElementById("emailLinkOtpZone");
+  var btn = document.getElementById("emailLinkBtn");
+  var msg = document.getElementById("emailLinkMessage");
+  if (email) {
+    status.textContent = "موثّق";
+    status.style.color = "#4effb0";
+    fields.hidden = true;
+    otpZone.hidden = true;
+    btn.hidden = true;
+    msg.textContent = "✅ بريدك الإلكتروني مربوط ويمكن استخدامه لاستعادة كلمة السر.";
+  } else {
+    status.textContent = "غير موثّق";
+    status.style.color = "#ff8f8f";
+    fields.hidden = false;
+    btn.hidden = false;
+    msg.textContent = "أدخل بريدك الإلكتروني وكلمة السر الحالية، ثم أدخل الرمز الذي سيصلك.";
+  }
+}
+
+function renderReceipts(receipts) {
+  var container = document.getElementById("receiptsContainer");
+  container.innerHTML = "";
+  if (!Array.isArray(receipts) || receipts.length === 0) {
+    var empty = document.createElement("p");
+    empty.className = "status-msg";
+    empty.textContent = "لا توجد إيصالات مسجلة على رقم عضويتكم حالياً.";
+    container.appendChild(empty);
+    return;
+  }
+
+  var table = document.createElement("table");
+  table.style.width = "100%";
+  table.style.borderCollapse = "collapse";
+  table.style.marginTop = "14px";
+  table.style.fontSize = "14px";
+  var thead = document.createElement("thead");
+  var headerRow = document.createElement("tr");
+  ["رقم الإيصال", "التاريخ", "المبلغ", "البيان"].forEach(function (label) {
+    var th = document.createElement("th");
+    th.textContent = label;
+    th.style.padding = "10px 7px";
+    th.style.borderBottom = "1px solid rgba(255,255,255,.2)";
+    th.style.textAlign = "right";
+    headerRow.appendChild(th);
+  });
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  var tbody = document.createElement("tbody");
+  receipts.forEach(function (receipt) {
+    var tr = document.createElement("tr");
+    var values = [
+      receipt.receipt_number === 0 || receipt.receipt_number ? receipt.receipt_number : "-",
+      receipt.date || "-",
+      formatCurrency(receipt.amount),
+      receipt.description || "-"
+    ];
+    values.forEach(function (value) {
+      var td = document.createElement("td");
+      td.textContent = String(value);
+      td.style.padding = "10px 7px";
+      td.style.borderBottom = "1px solid rgba(255,255,255,.1)";
+      td.style.textAlign = "right";
+      td.style.verticalAlign = "top";
+      tr.appendChild(td);
+    });
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  var wrapper = document.createElement("div");
+  wrapper.style.width = "100%";
+  wrapper.style.overflowX = "auto";
+  wrapper.appendChild(table);
+  container.appendChild(wrapper);
+}
+
+function handleEmailLink() {
+  if (!globalUserData || !globalUserData.membership_id) return;
+  var message = document.getElementById("emailLinkMessage");
+  var btn = document.getElementById("emailLinkBtn");
+  var id = globalUserData.membership_id;
+
+  message.className = "status-msg error";
+  message.textContent = "";
+
+  if (emailLinkStep === 1) {
+    var email = document.getElementById("emailLinkAddress").value.trim();
+    var currentPass = document.getElementById("emailLinkPass").value.trim();
+    if (!/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/.test(email)) {
+      message.textContent = "⚠️ أدخل بريداً إلكترونياً صحيحاً.";
+      return;
+    }
+    if (!currentPass) {
+      message.textContent = "⚠️ أدخل كلمة السر الحالية لتأكيد ملكية الحساب.";
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = "جاري إرسال الرمز...";
+    postToApi({ action: "send_otp", id: id, email: email, isForgot: false, pass: currentPass })
+      .then(function (data) {
+        btn.disabled = false;
+        if (data.status === "otp_sent") {
+          pendingEmailAddress = email;
+          emailLinkStep = 2;
+          document.getElementById("emailLinkFields").hidden = true;
+          document.getElementById("emailLinkOtpZone").hidden = false;
+          document.getElementById("emailLinkMaskedMsg").textContent =
+            "📧 أرسلنا رمز التحقق إلى: " + (data.maskedEmail || email);
+          btn.textContent = "تأكيد الرمز وربط البريد";
+          document.getElementById("emailLinkOtp").focus();
+          message.className = "status-msg success";
+          message.textContent = "تم إرسال الرمز. تحقق من صندوق الوارد والبريد غير المرغوب فيه.";
+          startTimer(300, document.getElementById("emailLinkTimer"), function () {
+            emailLinkStep = 1;
+            pendingEmailAddress = "";
+            document.getElementById("emailLinkOtpZone").hidden = true;
+            document.getElementById("emailLinkFields").hidden = false;
+            btn.textContent = "إعادة إرسال رمز التحقق";
+            message.className = "status-msg error";
+            message.textContent = "انتهت صلاحية الرمز. اطلب رمزاً جديداً.";
+          });
+        } else if (data.message === "rate_limit_exceeded") {
+          btn.textContent = "إرسال رمز التحقق";
+          message.textContent = "يرجى الانتظار " + (data.wait || "قليلاً") + " ثانية قبل طلب رمز جديد.";
+        } else if (data.message === "email_already_linked") {
+          btn.textContent = "إرسال رمز التحقق";
+          message.textContent = "هذا الحساب مرتبط ببريد إلكتروني مسبقاً. إذا فقدت الوصول إليه، راجع إدارة الجمعية.";
+        } else if (data.message === "wrong_password") {
+          btn.textContent = "إرسال رمز التحقق";
+          message.textContent = "كلمة السر الحالية غير صحيحة.";
+        } else {
+          btn.textContent = "إرسال رمز التحقق";
+          message.textContent = "تعذر إرسال الرمز. تحقق من البيانات وحاول مجدداً.";
+        }
+      })
+      .catch(function () {
+        btn.disabled = false;
+        btn.textContent = "إرسال رمز التحقق";
+        message.textContent = "تعذر الاتصال بالسيرفر. حاول مجدداً.";
+      });
+  } else {
+    var otp = normalizeDigits(document.getElementById("emailLinkOtp").value);
+    if (!otp) {
+      message.textContent = "أدخل رمز التحقق الذي وصلك.";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "جاري التحقق...";
+    postToApi({
+      action: "verify_otp",
+      id: id,
+      otp: otp,
+      email: pendingEmailAddress,
+      isForgot: false
+    }).then(function (data) {
+      btn.disabled = false;
+      if (data.status === "verified") {
+        clearInterval(timerInterval);
+        globalUserData.email = pendingEmailAddress;
+        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(globalUserData)); } catch (e) {}
+        document.getElementById("memberEmail").textContent = pendingEmailAddress;
+        updateEmailLinkUI(pendingEmailAddress);
+        message.className = "status-msg success";
+        message.textContent = "✅ تم توثيق بريدك الإلكتروني بنجاح.";
+        pendingEmailAddress = "";
+        emailLinkStep = 1;
+      } else {
+        btn.textContent = "تأكيد الرمز وربط البريد";
+        message.textContent = data.message === "expired" ?
+          "انتهت صلاحية الرمز. اطلب رمزاً جديداً." : "رمز التحقق غير صحيح.";
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      btn.textContent = "تأكيد الرمز وربط البريد";
+      message.textContent = "تعذر الاتصال بالسيرفر. حاول مجدداً.";
+    });
+  }
+}
+
+document.getElementById("whatsappReceiptBtn").addEventListener("click", function () {
+  if (!globalUserData) return;
+  var id = globalUserData.membership_id || "";
+  var name = globalUserData.name || "";
+  var paidText = formatCurrency(globalUserData.paid);
+  var msg = encodeURIComponent(
+    "السلام عليكم، أنا العضو " + name + " رقم العضوية " + id + "، أرغب في تدقيق دفعتي المسجلة بقيمة " + paidText + "."
+  );
+  window.open("https://api.whatsapp.com/send?phone=" + WHATSAPP_PHONE + "&text=" + msg, "_blank", "noopener,noreferrer");
+});
+
+function logout() {
+  clearInterval(timerInterval);
+  isLoggedIn = false;
+  globalUserData = null;
+  try {
+    sessionStorage.removeItem(SESSION_KEY);
+    localStorage.removeItem("currentUser");
+  } catch (e) {}
+  window.location.href = "./index.html";
+}
+</script>
+</body>
+</html>
