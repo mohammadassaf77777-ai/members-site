@@ -1,68 +1,88 @@
 <!DOCTYPE html>
-<html lang="ar">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>دليل الخدمات - جمعية حلب</title>
+<title>دليل الخدمات - الجمعية الشعبية التعاونية للسكن والاصطياف بحلب</title>
+<meta name="description" content="دليل الخدمات والمعلومات الرسمية لأعضاء الجمعية الشعبية التعاونية للسكن والاصطياف بحلب.">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0d1f2d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-<style>
-/* نفس الـ CSS الموحد للألوان والخلفية */
-*{ box-sizing:border-box; margin:0; padding:0; }
-:root{ --primary:#1a6b4a; --primary-light:#25a370; --dark:#0d1f2d; }
-body{ font-family:'Cairo',sans-serif; direction:rtl; text-align:center; background: linear-gradient(-45deg, #0d1f2d, #1a3a2a, #162535, #0d1f2d); background-size:400% 400%; animation:gradientMove 12s ease infinite; color:white; min-height:100vh; }
-@keyframes gradientMove{ 0%{background-position:0% 50%;} 50%{background-position:100% 50%;} 100%{background-position:0% 50%;} }
-
-.navbar { position: sticky; top: 0; z-index: 1000; background: rgba(13, 31, 45, 0.95); backdrop-filter: blur(20px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); display: flex; justify-content: center; gap: 8px; padding: 12px; }
-.nav-link { color: rgba(255, 255, 255, 0.7); text-decoration: none; font-size: 11px; font-weight: 700; padding: 6px 10px; border-radius: 8px; transition: 0.25s; }
-.nav-link:hover, .nav-link.active { color: white; background: rgba(255, 255, 255, 0.1); }
-.nav-link.highlight { background: linear-gradient(135deg, var(--primary), var(--primary-light)); color: white; }
-
-.faq-section { width: 92%; max-width: 420px; margin: 30px auto; text-align: right; }
-.faq-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; padding-right: 4px; }
-.faq-item { background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px; margin-bottom: 10px; overflow: hidden; }
-.faq-question { padding: 14px; font-size: 13px; font-weight: 700; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
-.faq-question i { font-size: 12px; color: var(--primary-light); transition: transform 0.3s; }
-.faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; background: rgba(0, 0, 0, 0.15); font-size: 12px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); }
-.faq-answer-content { padding: 14px; }
-.faq-item.open .faq-answer { max-height: 200px; }
-.faq-item.open .faq-question i { transform: rotate(180deg); }
-.footer{ padding: 30px; color: rgba(255,255,255,0.35); font-size: 11px; }
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 
-<div class="navbar">
-  <a href="index.html" class="nav-link">الرئيسية 🏠</a>
-  <a href="faq.html" class="nav-link active">دليل الخدمات ❓</a>
-  <a href="dashboard.html" class="nav-link highlight">بياناتي المادية 🔐</a>
-</div>
+<header class="navbar">
+  <a href="./index.html" class="nav-brand">
+    <img src="./icon-192.png" alt="شعار الجمعية" class="nav-logo" width="34" height="34">
+    <span>الجمعية الشعبية</span>
+  </a>
+  <nav class="nav-links" aria-label="التنقل الرئيسي">
+    <a href="./index.html" class="nav-link">الرئيسية</a>
+    <a href="./faq.html" class="nav-link active">دليل الخدمات</a>
+    <a href="./dashboard.html" class="nav-link highlight">بياناتي المادية</a>
+  </nav>
+</header>
 
-<section class="faq-section">
-  <h2 class="faq-title">❓ دليل الخدمات والمعلومات الرسمية</h2>
-  
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)"><span>📍 أين يقع المقر الإداري للجمعية؟</span><i class="fa-solid fa-chevron-down"></i></div>
-    <div class="faq-answer"><div class="faq-answer-content">يقع المقر الإداري الرسمي في مدينة حلب، سوريا. يسعدنا استقبالكم لمراجعة الدفاتر المادية والأوراق الثبوتية خلال أوقات الدوام الرسمي المعتمد من قبل مجلس الإدارة.</div></div>
-  </div>
+<main class="page-main">
+  <section class="faq-section">
+    <h1 class="faq-title">❓ دليل الخدمات والمعلومات الرسمية</h1>
 
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)"><span>📝 ما هي إجراءات التنازل ونقل الملكية؟</span><i class="fa-solid fa-chevron-down"></i></div>
-    <div class="faq-answer"><div class="faq-answer-content">يتطلب نقل تخصيص الشقة أو الأسهم حضور الطرفين (المتنازل والمتنازل له) شخصياً إلى مقر الجمعية، مصطحبين الهويات الشخصية، دفتر الأسهم المالي، وبراءة ذمة مالية حديثة صادرة عن إدارة الجمعية.</div></div>
-  </div>
+    <div class="faq-item">
+      <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>📍 أين يقع المقر الإداري للجمعية؟</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <div class="faq-answer-content">يقع المقر الإداري الرسمي في مدينة حلب، سوريا. يسعدنا استقبالكم لمراجعة الدفاتر المادية والأوراق الثبوتية خلال أوقات الدوام الرسمي المعتمد من قبل مجلس الإدارة.</div>
+        </div>
+      </div>
+    </div>
 
-  <div class="faq-item">
-    <div class="faq-question" onclick="toggleFaq(this)"><span>🏢 ما هي المشاريع المتاحة حالياً؟</span><i class="fa-solid fa-chevron-down"></i></div>
-    <div class="faq-answer"><div class="faq-answer-content">تصب الجمعية كامل جهودها الإنشائية الحالية في تنفيذ وتسليم وحدات "المشروع السادس" و "المشروع الثامن" بمدينة حلب وفقاً للجداول الزمنية المقررة.</div></div>
-  </div>
-</section>
+    <div class="faq-item">
+      <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>📝 ما هي إجراءات التنازل ونقل الملكية؟</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <div class="faq-answer-content">يتطلب نقل تخصيص الشقة أو الأسهم حضور الطرفين (المتنازل والمتنازل له) شخصياً إلى مقر الجمعية، مصطحبين الهويات الشخصية، دفتر الأسهم المالي، وبراءة ذمة مالية حديثة صادرة عن إدارة الجمعية.</div>
+        </div>
+      </div>
+    </div>
 
-<div class="footer">جمعية السكن والاصطياف © حلب</div>
+    <div class="faq-item">
+      <button type="button" class="faq-question" aria-expanded="false" onclick="toggleFaq(this)">
+        <span>🏢 ما هي المشاريع المتاحة حالياً؟</span>
+        <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          <div class="faq-answer-content">تصب الجمعية كامل جهودها الإنشائية الحالية في تنفيذ وتسليم وحدات "المشروع السادس" و "المشروع الثامن" بمدينة حلب وفقاً للجداول الزمنية المقررة.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
 
+<footer class="footer">الجمعية الشعبية التعاونية للسكن والاصطياف بحلب ©</footer>
+
+<script src="./pwa.js"></script>
 <script>
-function toggleFaq(element) {
-  let item = element.parentElement;
-  item.classList.toggle("open");
+function toggleFaq(button) {
+  var item = button.closest('.faq-item');
+  if (!item) return;
+  var isOpen = item.classList.toggle('open');
+  button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
 }
 </script>
 </body>
